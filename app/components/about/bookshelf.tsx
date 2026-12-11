@@ -1,19 +1,14 @@
 "use client";
 
-import books from "@/content/books.json";
-import { GITHUB_LOGIN } from "@/lib/github-shared";
+import type { Bookshelf as BookshelfData } from "@/lib/trapiche";
 import { useMessages, useTranslations } from "next-intl";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
-type Book = { title: string; image: string };
-
-const LIBRARY = books as Book[];
-const MORE_URL = `https://github.com/${GITHUB_LOGIN}`;
 const COVER_WIDTH = 88;
 const GAP = 16;
 
-export function Bookshelf() {
+export function Bookshelf({ books, profileUrl }: BookshelfData) {
   const { about } = useMessages();
   const t = useTranslations("about");
   const listRef = useRef<HTMLUListElement>(null);
@@ -30,10 +25,10 @@ export function Bookshelf() {
     return () => observer.disconnect();
   }, []);
 
-  if (LIBRARY.length === 0) return null;
-  const overflow = LIBRARY.length > capacity;
-  const visible = overflow ? LIBRARY.slice(0, capacity - 1) : LIBRARY;
-  const remaining = LIBRARY.length - visible.length;
+  if (books.length === 0) return null;
+  const overflow = Boolean(profileUrl) && books.length > capacity;
+  const visible = books.slice(0, overflow ? capacity - 1 : capacity);
+  const remaining = books.length - visible.length;
 
   return (
     <div className="flex min-w-0 flex-col gap-6">
@@ -66,7 +61,7 @@ export function Bookshelf() {
         {overflow && (
           <li className="shrink-0" style={{ width: COVER_WIDTH }}>
             <a
-              href={MORE_URL}
+              href={profileUrl ?? undefined}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={t("moreBooksLabel", { count: remaining })}
