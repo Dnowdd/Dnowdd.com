@@ -23,11 +23,6 @@ const nextConfig: NextConfig = {
         pathname: "/books/content/**",
       },
       { protocol: "https", hostname: "books.googleusercontent.com" },
-      {
-        protocol: "https",
-        hostname: "covers.openlibrary.org",
-        pathname: "/b/**",
-      },
     ],
   },
   async headers() {
