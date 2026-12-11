@@ -159,17 +159,36 @@
     },
     "items": [
       {
+        "title": "OpenChroma",
+        "featured": true,
+        "summary": "RGB lighting, fan control, and PC monitoring in one open-source Windows app.",
+        "description": "Sync RGB lighting across brands, set custom fan curves, and monitor your PC in real time. I built OpenChroma to bring it all together in one open-source Windows app.",
+        "process": "I learned desktop Flutter by connecting the interface to OpenRGB drivers and JavaScript plugins. I used AI extensively throughout development, including to help port device plugins.",
+        "image": "/projects/openchroma.webp",
+        "logo": {
+          "src": "/projects/openchroma-logo.svg",
+          "width": 2251,
+          "height": 487
+        },
+        "video": "/projects/openchroma.mp4",
+        "aspectRatio": 1.7778,
+        "year": "2026",
+        "role": "Creator and developer",
+        "tags": ["Flutter", "Dart", "C++", "JavaScript"],
+        "links": [
+          {
+            "icon": "Github",
+            "url": "https://github.com/Dnowdd/OpenChroma"
+          }
+        ]
+      },
+      {
         "title": "ADigital Multinível",
         "featured": true,
         "summary": "Real-estate platform with 3-tier commissions, WhatsApp CRM and AI-generated listings.",
         "description": "End-to-end real-estate management with commissions across up to 3 tiers — that was the challenge behind ADigital Multinível, a freelance platform built with Next.js and TypeScript. Beyond managing properties, sales and affiliates, it connects a CRM to WhatsApp Business, generates listings with AI and brings everything together in real-time dashboards, focused on performance and automation for the real-estate market.",
         "image": "/projects/adigital.webp",
-        "tags": [
-          "Next.js",
-          "TypeScript",
-          "Meta API",
-          "AI"
-        ]
+        "tags": ["Next.js", "TypeScript", "Meta API", "AI"]
       },
       {
         "title": "Abafit",
@@ -207,12 +226,7 @@
         "summary": "Clinic scheduling SaaS with dashboards, auth and Stripe subscriptions.",
         "description": "Clinic scheduling and management made simple: Dr. Agenda is a SaaS I built with Next.js while studying at FullStackClub, with several improvements of my own — full CRUD for doctors, patients and appointments, a metrics dashboard, secure authentication and Stripe subscriptions.",
         "image": "/projects/dragenda.webp",
-        "tags": [
-          "Next.js",
-          "TypeScript",
-          "TailwindCSS",
-          "Stripe"
-        ],
+        "tags": ["Next.js", "TypeScript", "TailwindCSS", "Stripe"],
         "links": [
           {
             "icon": "Github",
@@ -226,12 +240,7 @@
         "description": "My first Flutter app: Hidrata+ helps you track your daily water intake on Android and iOS, with personalized goals and quick logging. The focus was usability and simplicity, encouraging healthier everyday habits.",
         "image": "/projects/hidrata+.webp",
         "mobileApp": true,
-        "tags": [
-          "Flutter",
-          "Dart",
-          "Android",
-          "iOS"
-        ],
+        "tags": ["Flutter", "Dart", "Android", "iOS"],
         "links": [
           {
             "icon": "Github",
@@ -275,6 +284,8 @@
     "role": "Role",
     "year": "Year",
     "stack": "Stack",
+    "screenshot": "Screenshot of {project}",
+    "showcase": "Video showcase of {project}",
     "live": "View live",
     "source": "Source code"
   },
@@ -336,11 +347,7 @@
         "from": "2020-01",
         "to": "2022-12",
         "description": "Public technical program focused on software development, programming and systems analysis, preparing students for the IT industry.",
-        "tags": [
-          "Completed",
-          "Technical school",
-          "Full-time"
-        ]
+        "tags": ["Completed", "Technical school", "Full-time"]
       },
       {
         "title": "IT Management",
@@ -348,19 +355,13 @@
         "from": "2023-02",
         "to": "2025-12",
         "description": "Public higher-education program focused on IT strategy, project management and business solutions, combining technical and management skills.",
-        "tags": [
-          "Graduated",
-          "Higher education"
-        ]
+        "tags": ["Graduated", "Higher education"]
       }
     ]
   },
   "contact": {
     "label": "Contact",
-    "title": [
-      "Let's",
-      "talk?"
-    ],
+    "title": ["Let's", "talk?"],
     "copied": "Copied",
     "credit": "Designed & Developed by David Queiroz",
     "links": [
@@ -401,14 +402,7 @@
       "groups": [
         {
           "label": "Languages",
-          "items": [
-            "TypeScript",
-            "JavaScript",
-            "Python",
-            "PHP",
-            "Dart",
-            "SQL"
-          ]
+          "items": ["TypeScript", "JavaScript", "Python", "PHP", "Dart", "SQL"]
         },
         {
           "label": "Frontend",
@@ -435,23 +429,11 @@
         },
         {
           "label": "Mobile & AI",
-          "items": [
-            "Flutter",
-            "OpenCV",
-            "TensorFlow",
-            "LLM APIs"
-          ]
+          "items": ["Flutter", "OpenCV", "TensorFlow", "LLM APIs"]
         },
         {
           "label": "Tools",
-          "items": [
-            "Git",
-            "GitHub",
-            "Figma",
-            "Jira",
-            "Blender",
-            "Photoshop"
-          ]
+          "items": ["Git", "GitHub", "Figma", "Jira", "Blender", "Photoshop"]
         }
       ]
     },

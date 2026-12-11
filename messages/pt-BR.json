@@ -159,17 +159,36 @@
     },
     "items": [
       {
+        "title": "OpenChroma",
+        "featured": true,
+        "summary": "Iluminação RGB, controle de ventoinhas e monitoramento do PC em um app open source para Windows.",
+        "description": "Sincronize a iluminação RGB de várias marcas, configure curvas de ventoinhas e monitore o PC em tempo real. Criei o OpenChroma para reunir tudo em um único app open source para Windows.",
+        "process": "Aprendi a trabalhar com Flutter no desktop integrando a interface a drivers do OpenRGB e a plugins JavaScript. Usei bastante IA ao longo do desenvolvimento, inclusive para portar plugins de dispositivos.",
+        "image": "/projects/openchroma.webp",
+        "logo": {
+          "src": "/projects/openchroma-logo.svg",
+          "width": 2251,
+          "height": 487
+        },
+        "video": "/projects/openchroma.mp4",
+        "aspectRatio": 1.7778,
+        "year": "2026",
+        "role": "Criador e desenvolvedor",
+        "tags": ["Flutter", "Dart", "C++", "JavaScript"],
+        "links": [
+          {
+            "icon": "Github",
+            "url": "https://github.com/Dnowdd/OpenChroma"
+          }
+        ]
+      },
+      {
         "title": "ADigital Multinível",
         "featured": true,
         "summary": "Plataforma imobiliária com comissões em 3 gerações, CRM no WhatsApp e anúncios gerados por IA.",
         "description": "Gestão imobiliária completa com comissões em até 3 gerações — esse foi o desafio por trás do ADigital Multinível, plataforma freelance construída em Next.js e TypeScript. Além do controle de imóveis, vendas e afiliados, o sistema integra CRM ao WhatsApp Business, gera anúncios com IA e centraliza tudo em dashboards em tempo real, com foco em performance e automação para o mercado imobiliário.",
         "image": "/projects/adigital.webp",
-        "tags": [
-          "Next.js",
-          "TypeScript",
-          "Meta API",
-          "IA"
-        ]
+        "tags": ["Next.js", "TypeScript", "Meta API", "IA"]
       },
       {
         "title": "Abafit",
@@ -207,12 +226,7 @@
         "summary": "SaaS de agendamento para clínicas com dashboard, autenticação e assinaturas via Stripe.",
         "description": "Agendamento e administração de clínicas simplificados: o Dr. Agenda é um SaaS que construí em Next.js durante os estudos no curso FullStackClub, com diversas melhorias autorais — CRUD completo de médicos, pacientes e agendamentos, dashboard com métricas, autenticação segura e assinaturas via Stripe.",
         "image": "/projects/dragenda.webp",
-        "tags": [
-          "Next.js",
-          "TypeScript",
-          "TailwindCSS",
-          "Stripe"
-        ],
+        "tags": ["Next.js", "TypeScript", "TailwindCSS", "Stripe"],
         "links": [
           {
             "icon": "Github",
@@ -226,12 +240,7 @@
         "description": "Meu primeiro aplicativo em Flutter: o Hidrata+ ajuda a controlar a ingestão diária de água no Android e iOS, com metas personalizadas e registro rápido de consumo. O foco foi usabilidade e simplicidade, incentivando hábitos mais saudáveis no dia a dia.",
         "image": "/projects/hidrata+.webp",
         "mobileApp": true,
-        "tags": [
-          "Flutter",
-          "Dart",
-          "Android",
-          "iOS"
-        ],
+        "tags": ["Flutter", "Dart", "Android", "iOS"],
         "links": [
           {
             "icon": "Github",
@@ -275,6 +284,8 @@
     "role": "Papel",
     "year": "Ano",
     "stack": "Stack",
+    "screenshot": "Captura de tela de {project}",
+    "showcase": "Vídeo de demonstração de {project}",
     "live": "Ver ao vivo",
     "source": "Código fonte"
   },
@@ -336,11 +347,7 @@
         "from": "2020-01",
         "to": "2022-12",
         "description": "Curso técnico público voltado para o desenvolvimento de software, programação e análise de sistemas, preparando os alunos para a indústria de TI.",
-        "tags": [
-          "Cursado",
-          "Ensino Técnico",
-          "Tempo Integral"
-        ]
+        "tags": ["Cursado", "Ensino Técnico", "Tempo Integral"]
       },
       {
         "title": "Gestão da Tecnologia da Informação",
@@ -348,19 +355,13 @@
         "from": "2023-02",
         "to": "2025-12",
         "description": "Curso superior público focado em estratégia de TI, gerenciamento de projetos e soluções empresariais, combinando habilidades técnicas e administrativas.",
-        "tags": [
-          "Graduado",
-          "Curso Superior"
-        ]
+        "tags": ["Graduado", "Curso Superior"]
       }
     ]
   },
   "contact": {
     "label": "Contato",
-    "title": [
-      "Vamos",
-      "conversar?"
-    ],
+    "title": ["Vamos", "conversar?"],
     "copied": "Copiado",
     "credit": "Designed & Developed by David Queiroz",
     "links": [
@@ -401,14 +402,7 @@
       "groups": [
         {
           "label": "Linguagens",
-          "items": [
-            "TypeScript",
-            "JavaScript",
-            "Python",
-            "PHP",
-            "Dart",
-            "SQL"
-          ]
+          "items": ["TypeScript", "JavaScript", "Python", "PHP", "Dart", "SQL"]
         },
         {
           "label": "Frontend",
@@ -435,23 +429,11 @@
         },
         {
           "label": "Mobile & IA",
-          "items": [
-            "Flutter",
-            "OpenCV",
-            "TensorFlow",
-            "APIs de LLM"
-          ]
+          "items": ["Flutter", "OpenCV", "TensorFlow", "APIs de LLM"]
         },
         {
           "label": "Ferramentas",
-          "items": [
-            "Git",
-            "GitHub",
-            "Figma",
-            "Jira",
-            "Blender",
-            "Photoshop"
-          ]
+          "items": ["Git", "GitHub", "Figma", "Jira", "Blender", "Photoshop"]
         }
       ]
     },
