@@ -1,10 +1,12 @@
 "use client";
 
+import { OrgLogo } from "@/components/org-logo";
 import { SectionHeader } from "@/components/section-header";
 import { cn } from "@/lib/utils";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useFormatter, useMessages } from "next-intl";
 import { useRef } from "react";
+import { Certificates } from "./certificates";
 
 type Kind = "work" | "education";
 
@@ -14,6 +16,7 @@ type Entry = {
   period: string;
   title: string;
   org: string;
+  logo?: string;
   description: string;
   tags: string[];
 };
@@ -40,6 +43,7 @@ export default function JourneySection() {
       period: `${formatMonth(item.period.start)} — ${formatMonth(item.period.end)}`,
       title: item.position,
       org: item.company,
+      logo: (item as { logo?: string }).logo,
       description: item.description,
       tags: item.tags,
     })),
@@ -49,6 +53,7 @@ export default function JourneySection() {
       period: `${formatMonth(item.from)} — ${formatMonth(item.to)}`,
       title: item.title,
       org: item.school,
+      logo: (item as { logo?: string }).logo,
       description: item.description,
       tags: item.tags,
     })),
@@ -67,11 +72,7 @@ export default function JourneySection() {
       className="relative bg-neutral-950 text-neutral-100"
     >
       <div className="mx-auto flex max-w-7xl flex-col gap-16 px-6 py-32 md:px-10 md:py-48">
-        <SectionHeader
-          index="04"
-          label={journey.label}
-          title={journey.title}
-        />
+        <SectionHeader index="04" label={journey.label} title={journey.title} />
 
         <div className="hidden grid-cols-[1fr_3rem_1fr] border-b border-neutral-800 pb-4 font-mono text-xs uppercase tracking-[0.3em] text-neutral-500 lg:grid">
           <span className="text-right">{kindLabel.work}</span>
@@ -129,7 +130,17 @@ export default function JourneySection() {
                     <h3 className="text-2xl font-semibold tracking-tight text-neutral-50 md:text-3xl">
                       {entry.title}
                     </h3>
-                    <p className="mt-1 text-lg text-neutral-400">{entry.org}</p>
+                    <p
+                      className={cn(
+                        "mt-2 flex items-center gap-2.5 text-lg text-neutral-400",
+                        isWork && "lg:flex-row-reverse",
+                      )}
+                    >
+                      {entry.logo && (
+                        <OrgLogo logo={entry.logo} name={entry.org} size={28} />
+                      )}
+                      {entry.org}
+                    </p>
                   </div>
                   <p className="max-w-xl leading-relaxed text-neutral-400">
                     {entry.description}
@@ -142,6 +153,8 @@ export default function JourneySection() {
             );
           })}
         </ol>
+
+        <Certificates />
       </div>
     </section>
   );

@@ -317,7 +317,8 @@
           "Scrum",
           "Testes",
           "Integrações"
-        ]
+        ],
+        "logo": "genialogic.png"
       },
       {
         "period": {
@@ -336,7 +337,8 @@
           "Front-end",
           "Back-end",
           "Integrações"
-        ]
+        ],
+        "logo": "genialogic.png"
       }
     ]
   },
@@ -348,7 +350,8 @@
         "from": "2020-01",
         "to": "2022-12",
         "description": "Curso técnico público voltado para o desenvolvimento de software, programação e análise de sistemas, preparando os alunos para a indústria de TI.",
-        "tags": ["Cursado", "Ensino Técnico", "Tempo Integral"]
+        "tags": ["Cursado", "Ensino Técnico", "Tempo Integral"],
+        "logo": "etec.png"
       },
       {
         "title": "Gestão da Tecnologia da Informação",
@@ -356,7 +359,92 @@
         "from": "2023-02",
         "to": "2025-12",
         "description": "Curso superior público focado em estratégia de TI, gerenciamento de projetos e soluções empresariais, combinando habilidades técnicas e administrativas.",
-        "tags": ["Graduado", "Curso Superior"]
+        "tags": ["Graduado", "Curso Superior"],
+        "logo": "fatec.png"
+      }
+    ]
+  },
+  "certificates": {
+    "label": "Cursos e certificados",
+    "inProgress": "Em andamento",
+    "showLess": "Mostrar menos",
+    "view": "Ver certificado de {title}, {issuer}",
+    "loadMore": "Carregar mais ({count})",
+    "items": [
+      {
+        "title": "CS50x: Introduction to Computer Science",
+        "issuer": "Harvard University",
+        "logo": "harvard.png"
+      },
+      {
+        "title": "Artificial Intelligence Fundamentals with Capstone Project",
+        "issuer": "IBM SkillsBuild",
+        "logo": "ibm.png",
+        "year": "2025",
+        "url": "https://www.credly.com/badges/554418be-38af-4fb1-9680-560539084a70"
+      },
+      {
+        "title": "GitHub Foundations",
+        "issuer": "GitHub",
+        "logo": "github.png",
+        "year": "2025",
+        "url": "https://www.credly.com/badges/77c2d644-44be-44f4-9d2c-80d10e5add47"
+      },
+      {
+        "title": "The Field Guide to Human-Centered Design",
+        "issuer": "Canva",
+        "logo": "canva.png",
+        "year": "2025",
+        "url": "https://www.canva.com/design-school/certification-award/f9302937-29c9-4f74-a6db-60092bffd61e"
+      },
+      {
+        "title": "Python",
+        "issuer": "Santander Open Academy",
+        "logo": "santander-open-academy.png",
+        "year": "2025",
+        "url": "/certificates/SantanderOpenAcademy_001.pdf"
+      },
+      {
+        "title": "TOEIC | 720",
+        "issuer": "ETS + MasterTest Global",
+        "logo": "ets.png",
+        "year": "2024",
+        "url": "/certificates/ETSToeic_001.pdf"
+      },
+      {
+        "title": "Intercultural Discussions: Brazil and China",
+        "issuer": "FATEC Campinas",
+        "logo": "fatec.png",
+        "year": "2024",
+        "url": "/certificates/Fatec_001.pdf"
+      },
+      {
+        "title": "AWS Academy Graduate - Cloud Foundations",
+        "issuer": "Amazon Web Services",
+        "logo": "aws.png",
+        "year": "2023",
+        "url": "https://www.credly.com/badges/af23eec7-af0e-413b-829d-9c9a999325e2"
+      },
+      {
+        "title": "Computer Hardware Basics",
+        "issuer": "Cisco",
+        "logo": "cisco.png",
+        "year": "2023",
+        "url": "https://www.credly.com/badges/bb49e1a6-6086-4c9c-b7b2-b645944c0caa"
+      },
+      {
+        "title": "English Upper Advanced",
+        "issuer": "EF English Live",
+        "logo": "ef.png",
+        "year": "2022",
+        "url": "/certificates/EFEnglishLive_001.pdf"
+      },
+      {
+        "title": "Responsive Web Design",
+        "issuer": "freeCodeCamp",
+        "logo": "freecodecamp.png",
+        "year": "2022",
+        "url": "https://freecodecamp.org/certification/Dnowd/responsive-web-design"
       }
     ]
   },
