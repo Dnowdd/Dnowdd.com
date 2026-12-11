@@ -1,18 +1,14 @@
 "use client";
 
-import books from "@/content/books.json";
-import type { ReadingStats } from "@/lib/trapiche";
+import type { Bookshelf as BookshelfData } from "@/lib/trapiche";
 import { useMessages, useTranslations } from "next-intl";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
-type Book = { title: string; image: string };
-
-const LIBRARY = books as Book[];
 const COVER_WIDTH = 88;
 const GAP = 16;
 
-export function Bookshelf({ readCount, profileUrl }: ReadingStats) {
+export function Bookshelf({ books, profileUrl }: BookshelfData) {
   const { about } = useMessages();
   const t = useTranslations("about");
   const listRef = useRef<HTMLUListElement>(null);
@@ -29,12 +25,10 @@ export function Bookshelf({ readCount, profileUrl }: ReadingStats) {
     return () => observer.disconnect();
   }, []);
 
-  if (LIBRARY.length === 0) return null;
-  const total = Math.max(readCount ?? 0, LIBRARY.length);
-  const overflow =
-    Boolean(profileUrl) && total > Math.min(LIBRARY.length, capacity);
-  const visible = LIBRARY.slice(0, overflow ? capacity - 1 : capacity);
-  const remaining = total - visible.length;
+  if (books.length === 0) return null;
+  const overflow = Boolean(profileUrl) && books.length > capacity;
+  const visible = books.slice(0, overflow ? capacity - 1 : capacity);
+  const remaining = books.length - visible.length;
 
   return (
     <div className="flex min-w-0 flex-col gap-6">
