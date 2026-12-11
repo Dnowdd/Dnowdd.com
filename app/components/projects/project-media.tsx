@@ -2,6 +2,7 @@
 
 import { cn } from "@/lib/utils";
 import { useReducedMotion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import type { Project } from "./data";
 
@@ -22,8 +23,8 @@ export function ProjectMedia({
   decorative,
   still,
 }: ProjectMediaProps) {
+  const t = useTranslations("caseStudy");
   const reducedMotion = useReducedMotion();
-  const alt = decorative ? "" : `Captura de tela do projeto ${project.title}`;
 
   if (project.video && !reducedMotion && !still) {
     return (
@@ -35,7 +36,9 @@ export function ProjectMedia({
         loop
         playsInline
         aria-hidden={decorative || undefined}
-        aria-label={decorative ? undefined : alt}
+        aria-label={
+          decorative ? undefined : t("showcase", { project: project.title })
+        }
         className={cn("absolute inset-0 size-full object-cover", className)}
       />
     );
@@ -44,7 +47,7 @@ export function ProjectMedia({
   return (
     <Image
       src={project.image}
-      alt={alt}
+      alt={decorative ? "" : t("screenshot", { project: project.title })}
       fill
       sizes={sizes}
       priority={priority}

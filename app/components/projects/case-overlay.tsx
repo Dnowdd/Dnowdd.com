@@ -14,6 +14,7 @@ import {
   projectLinks,
   useProjects,
 } from "./data";
+import { ProjectLogo } from "./project-logo";
 import { ProjectMedia } from "./project-media";
 
 type CaseOverlayProps = {
@@ -26,10 +27,7 @@ export function CaseOverlay({ index, onClose, onNavigate }: CaseOverlayProps) {
   const t = useTranslations("caseStudy");
   const { all: allProjects } = useProjects();
   const total = allProjects.length;
-  const wrap = useCallback(
-    (value: number) => (value + total) % total,
-    [total],
-  );
+  const wrap = useCallback((value: number) => (value + total) % total, [total]);
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const isOpen = index !== null;
@@ -88,7 +86,8 @@ export function CaseOverlay({ index, onClose, onNavigate }: CaseOverlayProps) {
         >
           <header className="sticky top-0 z-10 flex items-center justify-between bg-linear-to-b from-neutral-950 to-transparent px-6 py-5 font-mono text-xs uppercase tracking-widest text-neutral-500 md:px-10">
             <span>
-              {t("label")} <span className="text-neutral-100">{pad(index + 1)}</span> /{" "}
+              {t("label")}{" "}
+              <span className="text-neutral-100">{pad(index + 1)}</span> /{" "}
               {pad(total)}
             </span>
             <div className="flex items-center gap-2">
@@ -125,7 +124,11 @@ export function CaseOverlay({ index, onClose, onNavigate }: CaseOverlayProps) {
               className="mx-auto flex max-w-7xl flex-col gap-12 px-6 pb-10 pt-6 md:gap-16 md:px-10"
             >
               <h2 className="text-5xl font-bold tracking-tighter text-neutral-50 md:text-8xl lg:text-9xl">
-                {project.title}
+                {project.logo ? (
+                  <ProjectLogo logo={project.logo} title={project.title} />
+                ) : (
+                  project.title
+                )}
               </h2>
 
               {project.mobileApp ? (
@@ -155,6 +158,11 @@ export function CaseOverlay({ index, onClose, onNavigate }: CaseOverlayProps) {
                   <p className="text-lg leading-relaxed text-neutral-300 md:text-2xl md:leading-relaxed">
                     {project.description}
                   </p>
+                  {project.process && (
+                    <p className="text-base leading-relaxed text-neutral-400 md:text-lg">
+                      {project.process}
+                    </p>
+                  )}
                   <CaseLinks project={project} />
                 </div>
               </div>

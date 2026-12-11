@@ -7,8 +7,11 @@ export type Project = {
   title: string;
   summary?: string;
   description: string;
+  process?: string;
   image: string;
+  logo?: { src: string; width: number; height: number };
   video?: string;
+  aspectRatio?: number;
   year?: string;
   role?: string;
   tags: string[];
@@ -30,7 +33,7 @@ export function useProjects() {
 export const pad = (n: number) => String(n).padStart(2, "0");
 
 export const mediaAspect = (project: Project) =>
-  project.mobileApp ? 1080 / 2400 : 1600 / 933;
+  project.aspectRatio ?? (project.mobileApp ? 1080 / 2400 : 1600 / 933);
 
 export const projectLinks = (project: Project) => ({
   repo: project.links?.find((link) => link.icon === "Github")?.url,

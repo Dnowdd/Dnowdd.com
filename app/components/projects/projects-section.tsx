@@ -5,6 +5,7 @@ import {
   AnimatePresence,
   motion,
   type MotionValue,
+  useInView,
   useMotionTemplate,
   useMotionValue,
   useMotionValueEvent,
@@ -25,6 +26,7 @@ import {
   type Project,
   useProjects,
 } from "./data";
+import { ProjectLogo } from "./project-logo";
 import { ProjectMedia } from "./project-media";
 
 const ProjectSection = () => {
@@ -44,6 +46,7 @@ const ProjectSection = () => {
   const active = chapters.active;
   const [open, setOpen] = useState<number | null>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const isReelInView = useInView(trackRef);
 
   const { scrollYProgress } = useScroll({
     target: trackRef,
@@ -62,7 +65,10 @@ const ProjectSection = () => {
   const edgeFade = useTransform(enterProgress, [0.75, 1], [0, 1]);
 
   useMotionValueEvent(scrollYProgress, "change", (progress) => {
-    const next = Math.min(chapterCount - 1, Math.floor(progress * chapterCount));
+    const next = Math.min(
+      chapterCount - 1,
+      Math.floor(progress * chapterCount),
+    );
     setChapters((current) =>
       current.active === next
         ? current
@@ -102,7 +108,9 @@ const ProjectSection = () => {
 
       if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
         const delta = event.key === "ArrowRight" ? 1 : -1;
-        scrollToChapter(Math.max(0, Math.min(chapterCount - 1, active + delta)));
+        scrollToChapter(
+          Math.max(0, Math.min(chapterCount - 1, active + delta)),
+        );
       } else if (
         event.key === "Enter" &&
         active < archiveIndex &&
@@ -158,6 +166,7 @@ const ProjectSection = () => {
                 project={featuredProjects[layer]}
                 active={chapters.active}
                 previous={chapters.previous}
+                playVideo={isReelInView && open === null}
               />
             ))}
           </motion.div>
@@ -172,10 +181,7 @@ const ProjectSection = () => {
           <div className="pointer-events-none absolute inset-x-0 bottom-0 z-2 h-48 bg-linear-to-t from-neutral-950 to-transparent" />
 
           <div className="relative z-3 mx-auto flex h-full max-w-7xl flex-col justify-between gap-6 px-6 pb-10 pt-3 md:px-10 md:pb-14 md:pt-4">
-            <nav
-              aria-label={t("chapters")}
-              className="flex items-center gap-2"
-            >
+            <nav aria-label={t("chapters")} className="flex items-center gap-2">
               {labels.map((label, chapter) => (
                 <Segment
                   key={label}
@@ -221,11 +227,13 @@ function BackgroundLayer({
   project,
   active,
   previous,
+  playVideo,
 }: {
   layer: number;
   project?: Project;
   active: number;
   previous: number;
+  playVideo: boolean;
 }) {
   const isActive = layer === active;
   const zIndex = isActive ? 2 : layer === previous ? 1 : 0;
@@ -254,9 +262,14 @@ function BackgroundLayer({
             sizes="100vw"
             priority
             decorative
-            still={!isActive}
+            still={!isActive || !playVideo}
           />
-          <div className="absolute inset-0 bg-neutral-950/70" />
+          <div
+            className={cn(
+              "absolute inset-0",
+              project.video ? "bg-neutral-950/30" : "bg-neutral-950/70",
+            )}
+          />
         </motion.div>
       ) : (
         <div className="absolute inset-0 bg-neutral-950 bg-[radial-gradient(rgba(128,51,230,0.28)_1px,transparent_1px)] [background-size:12px_12px]">
@@ -275,7 +288,6 @@ function FeaturedChapter({
   onOpen: () => void;
 }) {
   const t = useTranslations("projects");
-  const words = project.title.split(" ");
 
   return (
     <motion.div
@@ -297,46 +309,7 @@ function FeaturedChapter({
           .join(" · ")}
       </motion.p>
 
-      <h3 className="pb-[0.06em] text-[13vw] font-bold leading-[0.92] tracking-tighter text-neutral-50 md:text-[7.5vw] 2xl:text-[8.5rem]">
-        <span className="sr-only">{project.title}</span>
-        <span aria-hidden className="block overflow-hidden">
-          {words.map((word, w) => {
-            const offset = words.slice(0, w).join("").length;
-            return (
-              <span key={w} className="inline-block whitespace-nowrap">
-                {word.split("").map((char, c) => (
-                  <motion.span
-                    key={c}
-                    className="inline-block"
-                    variants={{
-                      hidden: { y: "110%" },
-                      visible: {
-                        y: "0%",
-                        transition: {
-                          duration: 0.8,
-                          ease: EASE_IN_OUT,
-                          delay: 0.15 + (offset + c) * 0.025,
-                        },
-                      },
-                      exit: {
-                        y: "-110%",
-                        transition: {
-                          duration: 0.4,
-                          ease: EASE_IN_OUT,
-                          delay: (offset + c) * 0.01,
-                        },
-                      },
-                    }}
-                  >
-                    {char}
-                  </motion.span>
-                ))}
-                {w < words.length - 1 && " "}
-              </span>
-            );
-          })}
-        </span>
-      </h3>
+      <FeaturedTitle project={project} />
 
       <motion.div
         variants={{
@@ -365,6 +338,76 @@ function FeaturedChapter({
         </div>
       </motion.div>
     </motion.div>
+  );
+}
+
+function FeaturedTitle({ project }: { project: Project }) {
+  if (project.logo) {
+    return (
+      <h3 className="overflow-hidden">
+        <motion.span
+          className="block"
+          variants={{
+            hidden: { y: "110%" },
+            visible: {
+              y: "0%",
+              transition: { duration: 0.8, ease: EASE_IN_OUT, delay: 0.15 },
+            },
+            exit: {
+              y: "-110%",
+              transition: { duration: 0.4, ease: EASE_IN_OUT },
+            },
+          }}
+        >
+          <ProjectLogo logo={project.logo} title={project.title} />
+        </motion.span>
+      </h3>
+    );
+  }
+
+  const words = project.title.split(" ");
+
+  return (
+    <h3 className="pb-[0.06em] text-[13vw] font-bold leading-[0.92] tracking-tighter text-neutral-50 md:text-[7.5vw] 2xl:text-[8.5rem]">
+      <span className="sr-only">{project.title}</span>
+      <span aria-hidden className="block overflow-hidden">
+        {words.map((word, w) => {
+          const offset = words.slice(0, w).join("").length;
+          return (
+            <span key={w} className="inline-block whitespace-nowrap">
+              {word.split("").map((char, c) => (
+                <motion.span
+                  key={c}
+                  className="inline-block"
+                  variants={{
+                    hidden: { y: "110%" },
+                    visible: {
+                      y: "0%",
+                      transition: {
+                        duration: 0.8,
+                        ease: EASE_IN_OUT,
+                        delay: 0.15 + (offset + c) * 0.025,
+                      },
+                    },
+                    exit: {
+                      y: "-110%",
+                      transition: {
+                        duration: 0.4,
+                        ease: EASE_IN_OUT,
+                        delay: (offset + c) * 0.01,
+                      },
+                    },
+                  }}
+                >
+                  {char}
+                </motion.span>
+              ))}
+              {w < words.length - 1 && " "}
+            </span>
+          );
+        })}
+      </span>
+    </h3>
   );
 }
 
